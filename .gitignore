@@ -1,14 +1,3 @@
-<<<<<<< Updated upstream
-venv/
-.venv/
-env/
-*.pyc
-_pycache_
-__pycache__/
-*.py[cod]
-*$py.class
-.python-version
-=======
 venv/
 .venv/
 env/
@@ -17,7 +6,3 @@ _pycache_
 .python-version
 node_modules/
 .next/
-<<<<<<< HEAD
->>>>>>> Stashed changes
-=======
->>>>>>> temp

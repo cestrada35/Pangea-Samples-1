@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< Updated upstream
-# Pangea-Samples-1
-=======
-=======
->>>>>>> temp
 # Pangea Sample Intake
 
 Look up a sample, confirm the patient, record collection details, and browse/search samples.
@@ -93,9 +87,4 @@ cd backend && python -m unittest samples.test_validation -v   # no Mongo needed
 - `backend/samples/seed.py`: panels and sample data
 - `backend/samples/db.py`: MongoDB connection and collections
 - `frontend/app/page.js`: steps 1 and 2 (lookup/confirm, entry/submit)
-<<<<<<< HEAD
 - `frontend/app/samples/page.js`: step 3 (list/search)
->>>>>>> Stashed changes
-=======
-- `frontend/app/samples/page.js`: step 3 (list/search)
->>>>>>> temp
