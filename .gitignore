@@ -17,4 +17,7 @@ _pycache_
 .python-version
 node_modules/
 .next/
+<<<<<<< HEAD
 >>>>>>> Stashed changes
+=======
+>>>>>>> temp
