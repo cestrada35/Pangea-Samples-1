@@ -3,6 +3,7 @@ import json
 from datetime import datetime, timezone
 from django.views.decorators.http import require_GET, require_POST
 from .validation import validate_submission
+import re
 
 from . import db
 
@@ -101,3 +102,25 @@ def submit_sample(request):
         # else: lost a race, loop to re-read and re-check against the new latest
 
     return JsonResponse({"error": "Sample was modified by another request; please retry."}, status=409)
+
+@require_GET
+def list_samples(request):
+    query = {}
+
+    sample_type = request.GET.get("sample_type", "").strip()
+    if sample_type:
+        query["sample_type"] = sample_type
+
+    search = request.GET.get("search", "").strip()
+    if search:
+        # re.escape: treat user input as literal text, not a regex.
+        pattern = {"$regex": re.escape(search), "$options": "i"}
+        query["$or"] = [{"sample_id": pattern}, {"name": pattern}]
+
+    results = list(db.samples.find(query, NO_ID).sort("sample_id", 1))
+    return JsonResponse({"count": len(results), "samples": results})
+
+
+@require_GET
+def list_panels(request):
+    return JsonResponse({"panels": list(db.panels.find({}, NO_ID).sort("sample_type", 1))})
